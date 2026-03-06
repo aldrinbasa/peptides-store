@@ -9,9 +9,9 @@ module.exports = {
         foreground: "var(--color-fg)",
         muted: "var(--color-muted)",
         primary: "var(--color-primary)",
-        primary2: "var(--color-primary-2)",
+        "primary-dark": "var(--color-primary-dark)",
         accent: "var(--color-accent)",
-        green: "var(--color-green)",
+        danger: "var(--color-danger)",
       },
       zIndex: {
         49: "49",

@@ -1,13 +1,13 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import type { Product } from "../models/Product";
-import { useCart } from "../context/useCart";
+import type { Product } from "@/models/Product";
+import { useCart } from "@/context/useCart";
 import { useState } from "react";
 
-type Props = {
+interface ProductDetailsModalProps {
   open: boolean;
   setOpen: (v: boolean) => void;
   product: Product | null;
-};
+}
 
 const formatMoney = (value: number) =>
   value.toLocaleString("en-PH", {
@@ -15,7 +15,6 @@ const formatMoney = (value: number) =>
     maximumFractionDigits: 2,
   });
 
-// Inner component that handles the modal content - resets when product changes
 function ModalContent({
   product,
   setOpen,
@@ -54,7 +53,7 @@ function ModalContent({
         </Dialog.Close>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 overflow-hidden rounded-3xl">
-          <div className="relative bg-gradient-to-br from-primary/10 via-accent/10 to-[#314cb6]/10 p-6 flex items-center justify-center">
+          <div className="relative bg-gradient-to-br from-primary/10 via-accent/10 to-primary-dark/10 p-6 flex items-center justify-center">
             <img
               src={product.image}
               alt={product.name}
@@ -145,7 +144,11 @@ function ModalContent({
   );
 }
 
-export default function ProductDetailsModal({ open, setOpen, product }: Props) {
+export function ProductDetailsModal({
+  open,
+  setOpen,
+  product,
+}: ProductDetailsModalProps) {
   if (!product) return null;
 
   return (

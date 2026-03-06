@@ -1,11 +1,12 @@
-import Header from "./Header";
-import Footer from "./Footer";
+import type { ReactNode } from "react";
+import { Header } from "./Header";
+import { Footer } from "./Footer";
 
-export default function SiteLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+interface SiteLayoutProps {
+  children: ReactNode;
+}
+
+export function SiteLayout({ children }: SiteLayoutProps) {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />

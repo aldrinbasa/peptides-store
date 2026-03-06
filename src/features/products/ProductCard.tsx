@@ -1,11 +1,11 @@
-import type { Product } from "../models/Product";
+import type { Product } from "@/models/Product";
 
-type Props = {
+interface ProductCardProps {
   product: Product;
   onClick?: () => void;
-};
+}
 
-export default function ProductCard({ product, onClick }: Props) {
+export function ProductCard({ product, onClick }: ProductCardProps) {
   const isOutOfStock = product.inStock === false;
 
   return (
@@ -17,12 +17,10 @@ export default function ProductCard({ product, onClick }: Props) {
         ${isOutOfStock ? "border-muted/30 bg-muted/10 opacity-70" : "border-muted/20 bg-surface/60 shadow-sm hover:shadow-2xl"}
       `}
     >
-      {/* Gradient glow for in-stock only */}
       {!isOutOfStock && (
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/10 to-[#314cb6]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/20 via-accent/10 to-primary-dark/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       )}
 
-      {/* Out of Stock Badge */}
       {isOutOfStock && (
         <div className="absolute top-3 right-3 z-20">
           <span className="px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-500 border border-red-500/30">
@@ -31,7 +29,6 @@ export default function ProductCard({ product, onClick }: Props) {
         </div>
       )}
 
-      {/* Image */}
       <div className="aspect-[4/3] overflow-hidden">
         <img
           src={product.image}
@@ -44,18 +41,12 @@ export default function ProductCard({ product, onClick }: Props) {
         />
       </div>
 
-      {/* Content */}
       <div className="p-5 space-y-2 relative z-10">
-        <h3 className="text-lg font-semibold text-foreground">
-          {product.name}
-        </h3>
+        <h3 className="text-lg font-semibold text-foreground">{product.name}</h3>
 
         <p className="text-sm text-muted line-clamp-2">{product.description}</p>
 
-        {/* Stock Text */}
-        <p
-          className={`text-xs font-medium ${isOutOfStock ? "text-red-400" : "text-green-400"}`}
-        >
+        <p className={`text-xs font-medium ${isOutOfStock ? "text-red-400" : "text-green-400"}`}>
           {isOutOfStock ? "Out of stock" : "In stock"}
         </p>
 

@@ -1,62 +1,55 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import type { Product } from "../models/Product";
-import ProductCard from "./ProductCard";
+import type { Product } from "@/models/Product";
+import { ProductCard } from "@/features/products/ProductCard";
 import { HiChevronLeft, HiChevronRight } from "react-icons/hi";
+import { CAROUSEL_AUTO_SCROLL_MS, CAROUSEL_ITEMS_PER_PAGE } from "@/constants";
 
-type Props = {
+interface FeaturedCarouselProps {
   products: Product[];
-};
+}
 
-const ITEMS_PER_PAGE = 3;
-const AUTO_SCROLL_INTERVAL_MS = 4000;
-
-export default function FeaturedCarousel({ products }: Props) {
+export function FeaturedCarousel({ products }: FeaturedCarouselProps) {
   const [page, setPage] = useState(0);
 
-  const totalPages = useMemo(() => {
-    return Math.ceil(products.length / ITEMS_PER_PAGE);
-  }, [products.length]);
+  const totalPages = useMemo(
+    () => Math.ceil(products.length / CAROUSEL_ITEMS_PER_PAGE),
+    [products.length],
+  );
 
   const currentItems = useMemo(() => {
-    const start = page * ITEMS_PER_PAGE;
-    return products.slice(start, start + ITEMS_PER_PAGE);
+    const start = page * CAROUSEL_ITEMS_PER_PAGE;
+    return products.slice(start, start + CAROUSEL_ITEMS_PER_PAGE);
   }, [page, products]);
 
-  const nextPage = useCallback(() => {
-    setPage((prev) => (prev + 1) % totalPages);
-  }, [totalPages]);
+  const nextPage = useCallback(
+    () => setPage((prev) => (prev + 1) % totalPages),
+    [totalPages],
+  );
 
-  const prevPage = useCallback(() => {
-    setPage((prev) => (prev - 1 + totalPages) % totalPages);
-  }, [totalPages]);
+  const prevPage = useCallback(
+    () => setPage((prev) => (prev - 1 + totalPages) % totalPages),
+    [totalPages],
+  );
 
   useEffect(() => {
-    const timer = setInterval(nextPage, AUTO_SCROLL_INTERVAL_MS);
+    const timer = setInterval(nextPage, CAROUSEL_AUTO_SCROLL_MS);
     return () => clearInterval(timer);
   }, [nextPage]);
 
-  // Swipe support (touch)
   const handleSwipe = (e: React.TouchEvent) => {
-    const touch = e.changedTouches[0];
-    const startX = touch.clientX;
-
+    const startX = e.changedTouches[0].clientX;
     const onEnd = (endEvent: TouchEvent) => {
-      const endX = endEvent.changedTouches[0].clientX;
-      const delta = endX - startX;
-
+      const delta = endEvent.changedTouches[0].clientX - startX;
       if (delta > 50) prevPage();
       if (delta < -50) nextPage();
-
       window.removeEventListener("touchend", onEnd);
     };
-
     window.addEventListener("touchend", onEnd);
   };
 
   return (
     <div className="relative" onTouchStart={handleSwipe}>
-      {/* LEFT CHEVRON */}
       <button
         onClick={prevPage}
         className="absolute left-[-40px] top-1/2 -translate-y-1/2 z-20 rounded-full bg-surface/80 border border-muted/30 p-3 shadow-lg hover:bg-primary/10 transition"
@@ -64,7 +57,6 @@ export default function FeaturedCarousel({ products }: Props) {
         <HiChevronLeft size={28} />
       </button>
 
-      {/* Carousel */}
       <AnimatePresence mode="wait">
         <motion.div
           key={page}
@@ -80,7 +72,6 @@ export default function FeaturedCarousel({ products }: Props) {
         </motion.div>
       </AnimatePresence>
 
-      {/* RIGHT CHEVRON */}
       <button
         onClick={nextPage}
         className="absolute right-[-40px] top-1/2 -translate-y-1/2 z-20 rounded-full bg-surface/30 border border-muted/30 backdrop-blur-md p-3 shadow-sm hover:bg-surface/50 transition"
@@ -88,18 +79,16 @@ export default function FeaturedCarousel({ products }: Props) {
         <HiChevronRight size={28} />
       </button>
 
-      {/* DOTS - BOTTOM CENTER */}
       <div className="flex justify-center gap-3 mt-6">
         {Array.from({ length: totalPages }).map((_, idx) => (
           <button
             key={idx}
             onClick={() => setPage(idx)}
-            className={`h-2 rounded-full transition-all duration-300 ease-out
-        ${
-          page === idx
-            ? "w-10 bg-gradient-to-r from-[var(--color-primary)] via-[var(--color-accent)] to-[#314cb6] shadow-[0_0_12px_rgba(43,79,209,0.25)] scale-110"
-            : "w-3 bg-[var(--color-muted)]/40 border border-[var(--color-muted)]/40 hover:w-6 hover:bg-[var(--color-muted)]/60 hover:border-[var(--color-muted)]/60"
-        }`}
+            className={`h-2 rounded-full transition-all duration-300 ease-out ${
+              page === idx
+                ? "w-10 bg-gradient-to-r from-primary via-accent to-primary-dark shadow-[0_0_12px_rgba(43,79,209,0.25)] scale-110"
+                : "w-3 bg-muted/40 border border-muted/40 hover:w-6 hover:bg-muted/60 hover:border-muted/60"
+            }`}
           />
         ))}
       </div>

@@ -1,9 +1,9 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import React, { useState } from "react";
-import { useCart } from "../context/useCart";
-import CheckoutModal from "./CheckoutModal";
+import { useState } from "react";
+import { useCart } from "@/context/useCart";
+import { CheckoutModal } from "@/features/cart/CheckoutModal";
 
-export default function CartDrawer() {
+export function CartDrawer() {
   const {
     isCartOpen,
     closeCart,
@@ -32,12 +32,9 @@ export default function CartDrawer() {
       onOpenChange={(open) => (!open ? closeCart() : null)}
     >
       <Dialog.Portal>
-        {/* Overlay */}
         <Dialog.Overlay className="fixed inset-0 z-49 bg-black/40 animate-overlay" />
 
-        {/* Drawer */}
         <Dialog.Content className="fixed right-0 top-0 z-50 h-full w-[420px] bg-surface border-l border-muted/40 shadow-2xl p-6 animate-slide-in">
-          {/* HEADER */}
           <div className="mb-6 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-foreground">Cart</h2>
@@ -54,20 +51,14 @@ export default function CartDrawer() {
             </button>
           </div>
 
-          {/* ITEMS */}
           <div className="max-h-[60vh] space-y-4 overflow-y-auto pr-1">
             {items.length === 0 ? (
-              /* EMPTY STATE */
               <div className="flex h-full flex-col items-center justify-center text-center py-20">
                 <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary text-2xl font-bold">
                   🛒
                 </div>
-                <p className="font-semibold text-foreground">
-                  Your cart is empty
-                </p>
-                <p className="text-sm text-muted mt-1">
-                  Add products to get started
-                </p>
+                <p className="font-semibold text-foreground">Your cart is empty</p>
+                <p className="text-sm text-muted mt-1">Add products to get started</p>
               </div>
             ) : (
               items.map((item) => (
@@ -75,7 +66,6 @@ export default function CartDrawer() {
                   key={item.product.id}
                   className="rounded-2xl border border-muted/20 bg-surface/60 p-4 space-y-3"
                 >
-                  {/* Top row */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex gap-3">
                       <img
@@ -83,7 +73,6 @@ export default function CartDrawer() {
                         alt={item.product.name}
                         className="h-14 w-14 rounded-xl object-cover border border-muted/20"
                       />
-
                       <div>
                         <div className="text-sm font-semibold text-foreground">
                           {item.product.name}
@@ -94,7 +83,6 @@ export default function CartDrawer() {
                       </div>
                     </div>
 
-                    {/* REMOVE */}
                     <button
                       onClick={() => removeFromCart(item.product.id)}
                       className="text-xs font-medium text-red-500 hover:text-red-600 hover:underline transition"
@@ -103,15 +91,11 @@ export default function CartDrawer() {
                     </button>
                   </div>
 
-                  {/* Quantity + price */}
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() =>
-                          updateQuantity(
-                            item.product.id,
-                            Math.max(1, item.quantity - 1),
-                          )
+                          updateQuantity(item.product.id, Math.max(1, item.quantity - 1))
                         }
                         className="h-8 w-8 rounded-lg border border-muted/30 bg-surface/70 hover:bg-muted/10 hover:-translate-y-0.5 active:translate-y-0 transition shadow-sm"
                       >
@@ -141,7 +125,6 @@ export default function CartDrawer() {
             )}
           </div>
 
-          {/* FOOTER */}
           <div className="mt-6 space-y-4 border-t border-muted/20 pt-4">
             <div className="flex justify-between text-sm">
               <span className="text-muted">Total</span>
@@ -168,6 +151,7 @@ export default function CartDrawer() {
           </div>
         </Dialog.Content>
       </Dialog.Portal>
+
       <CheckoutModal
         open={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}

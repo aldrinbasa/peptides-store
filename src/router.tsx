@@ -1,5 +1,5 @@
 import { createBrowserRouter } from "react-router-dom";
-import SiteLayout from "./components/layout/SiteLayout";
+import { SiteLayout } from "@/components/layout/SiteLayout";
 
 import HomePage from "./pages/Home.page";
 import ProductsPage from "./pages/Products.page";
@@ -14,74 +14,38 @@ import TrackPage from "./pages/Track.page";
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: (
-      <SiteLayout>
-        <HomePage />
-      </SiteLayout>
-    ),
+    element: <SiteLayout><HomePage /></SiteLayout>,
   },
   {
     path: "/products",
-    element: (
-      <SiteLayout>
-        <ProductsPage />
-      </SiteLayout>
-    ),
+    element: <SiteLayout><ProductsPage /></SiteLayout>,
   },
   {
     path: "/contact",
-    element: (
-      <SiteLayout>
-        <ContactPage />
-      </SiteLayout>
-    ),
+    element: <SiteLayout><ContactPage /></SiteLayout>,
   },
   {
     path: "/calculator",
-    element: (
-      <SiteLayout>
-        <CalculatorPage />
-      </SiteLayout>
-    ),
+    element: <SiteLayout><CalculatorPage /></SiteLayout>,
   },
   {
     path: "/coa",
-    element: (
-      <SiteLayout>
-        <COAPage />
-      </SiteLayout>
-    ),
+    element: <SiteLayout><COAPage /></SiteLayout>,
   },
   {
     path: "/faq",
-    element: (
-      <SiteLayout>
-        <FAQPage />
-      </SiteLayout>
-    ),
+    element: <SiteLayout><FAQPage /></SiteLayout>,
   },
   {
     path: "/guides",
-    element: (
-      <SiteLayout>
-        <GuidesPage />
-      </SiteLayout>
-    ),
+    element: <SiteLayout><GuidesPage /></SiteLayout>,
   },
   {
     path: "/articles",
-    element: (
-      <SiteLayout>
-        <ArticlesPage />
-      </SiteLayout>
-    ),
+    element: <SiteLayout><ArticlesPage /></SiteLayout>,
   },
   {
     path: "/track",
-    element: (
-      <SiteLayout>
-        <TrackPage />
-      </SiteLayout>
-    ),
+    element: <SiteLayout><TrackPage /></SiteLayout>,
   },
 ]);

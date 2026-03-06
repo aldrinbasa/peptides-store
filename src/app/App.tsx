@@ -1,4 +1,4 @@
-import CartDrawer from "../components/CartDrawer";
+import { CartDrawer } from "@/features/cart/CartDrawer";
 import { Providers } from "./providers";
 
 export default function App() {

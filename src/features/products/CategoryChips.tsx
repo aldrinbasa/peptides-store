@@ -1,14 +1,16 @@
-type Props = {
-  categories: string[];
+import { CLEAR_CATEGORIES_SENTINEL } from "@/constants";
+
+interface CategoryChipsProps {
+  categories: readonly string[];
   selected: string[];
   toggleCategory: (cat: string) => void;
-};
+}
 
-export default function CategoryChips({
+export function CategoryChips({
   categories,
   selected,
   toggleCategory,
-}: Props) {
+}: CategoryChipsProps) {
   return (
     <div className="flex flex-wrap gap-2">
       {categories.map((cat) => {
@@ -30,7 +32,7 @@ export default function CategoryChips({
 
       {selected.length > 0 && (
         <button
-          onClick={() => toggleCategory("CLEAR_ALL")}
+          onClick={() => toggleCategory(CLEAR_CATEGORIES_SENTINEL)}
           className="px-4 py-2 rounded-full border border-primary text-primary bg-primary/10 hover:bg-primary/20 transition"
         >
           Clear categories
