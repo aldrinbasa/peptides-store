@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #f2f4f7;
+  --color-surface: #ffffff;
+  --color-fg: #0b0f13;
+  --color-primary: #2b4fd1;
+  --color-muted: #6b7280;
+  --color-accent: #0ea5e9;
+  --color-danger: #ff4d2d;
+}
+
+/* Base */
+* {
+  transition: background-color 160ms ease, color 160ms ease,
+    border-color 160ms ease, box-shadow 160ms ease;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans",
+    sans-serif;
+  letter-spacing: 0.2px;
+}
+
+/* Buttons */
+button {
+  transition: transform 120ms ease, box-shadow 200ms ease,
+    background-color 160ms ease, color 160ms ease;
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Dialog overlay animations */
+@keyframes overlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlayOut {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* Drawer slide animations */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Product Modal animations */
+@keyframes modalContentIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes modalContentOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -48%) scale(0.96);
+  }
+}
+
+/* Cart Drawer animations - using data-state */
+.animate-overlay[data-state="open"] {
+  animation: overlayIn 200ms ease-out;
+}
+
+.animate-overlay[data-state="closed"] {
+  animation: overlayOut 150ms ease-in;
+}
+
+.animate-slide-in[data-state="open"] {
+  animation: slideIn 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-slide-in[data-state="closed"] {
+  animation: slideOut 200ms ease-in;
+}
+
+/* Product Modal animations - scale and fade */
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes modalScaleOut {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes accordionOpen {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+
+  to {
+    opacity: 1;
+    max-height: 500px;
+  }
+}
+
+@keyframes accordionClose {
+  from {
+    opacity: 1;
+    max-height: 500px;
+  }
+
+  to {
+    opacity: 0;
+    max-height: 0;
+  }
+}
+
+.animate-modal-overlay {
+  animation: overlayIn 200ms ease-out;
+}
+
+.animate-modal-overlay[data-state="closed"] {
+  animation: overlayOut 150ms ease-in;
+}
+
+.animate-modal-scale {
+  animation: modalScaleIn 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-modal-scale[data-state="closed"] {
+  animation: modalScaleOut 200ms ease-in;
+}
+
+/* Buttons theme */
+.btn {
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  font-weight: 700;
+  transition: transform 120ms ease, box-shadow 200ms ease,
+    background-color 160ms ease;
+}
+
+.btn:hover {
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Make remove button red (global class) */
+.btn-danger {
+  background: var(--color-danger);
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #ff3b1a;
+}
